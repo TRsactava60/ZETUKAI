@@ -151,3 +151,28 @@ nav button:hover,nav button.nav-active{color:#08c5ff}
 .guide-start{display:flex;margin:0 auto 25px}
 @media(max-width:900px){.welcome-hero{padding:32px 20px;grid-template-columns:1fr .8fr}.intro-section,.home-info,.subpage{padding-left:18px;padding-right:18px}.choice-grid{gap:12px}.choice-card{padding:17px;min-height:245px}}
 @media(max-width:650px){.welcome-hero{grid-template-columns:1fr;padding:28px 18px 8px}.welcome-copy{padding:0}.welcome-hero h1{font-size:42px}.welcome-hero .tower-scene{height:280px;margin-top:-6px}.welcome-hero .neon-z{font-size:230px}.welcome-hero .tower{transform:scale(.82) perspective(700px) rotateY(-9deg)}.welcome-actions{gap:9px}.intro-section,.home-info,.subpage{padding-left:12px;padding-right:12px}.choice-grid,.home-info,.ready-grid,.guide-grid{grid-template-columns:1fr}.choice-card{min-height:210px}.home-info>div{padding:14px}.subpage{padding-top:20px}.subpage-top p{font-size:12px}}
+
+/* Product polish: onboarding workflow, accessible states, balanced rhythm */
+.workflow-strip{max-width:1184px;margin:0 auto;padding:18px 28px 28px}
+.workflow-head{text-align:center;margin:0 0 16px}
+.workflow-head h2{font-size:clamp(23px,2.8vw,31px);letter-spacing:-1px;margin:8px 0 0}
+.workflow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.workflow-steps article{position:relative;min-height:140px;padding:19px 20px 18px;border:1px solid #243f5d;border-radius:15px;background:linear-gradient(145deg,#0b1b2d,#06111e);overflow:hidden}
+.workflow-steps article:after{content:"";position:absolute;width:100px;height:100px;right:-45px;top:-45px;border-radius:50%;background:#00aaff0b}
+.workflow-steps article>span{font-size:11px;font-weight:900;letter-spacing:1.3px;color:#11caff}
+.workflow-steps h3{font-size:15px;margin:10px 0 6px}
+.workflow-steps p{font-size:11px;line-height:1.6;color:#aebfd4;margin:0;max-width:290px}
+.choice-card:focus-visible,.nav-cta:focus-visible,.primary-button:focus-visible,.secondary-button:focus-visible,nav button:focus-visible,.back-button:focus-visible{outline:2px solid #5be2ff;outline-offset:3px}
+.brand-button:hover .brand-mark{box-shadow:0 0 24px #00baff55}
+.nav-inner nav button{position:relative}
+.nav-inner nav button:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#08c5ff;transform:scaleX(0);transform-origin:left;transition:transform .18s}
+.nav-inner nav button:hover:after{transform:scaleX(1)}
+.welcome-hero{background:radial-gradient(ellipse at 78% 48%,#06356838,transparent 50%)}
+.choice-card{overflow:hidden}
+.choice-card:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#00baff08,transparent 55%);pointer-events:none}
+.home-info>div{min-height:100px}
+.subpage-top .manual-kicker{display:inline-block}
+.ready-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ready-card .secondary-button{min-height:39px;padding:0 14px;font-size:11px}
+@media(max-width:900px){.workflow-strip{padding-left:18px;padding-right:18px}.workflow-steps{gap:10px}.workflow-steps article{padding:16px}}
+@media(max-width:650px){.workflow-strip{padding:10px 12px 22px}.workflow-steps{grid-template-columns:1fr}.workflow-steps article{min-height:112px}.workflow-head h2{font-size:25px}.ready-grid{grid-template-columns:1fr}}
