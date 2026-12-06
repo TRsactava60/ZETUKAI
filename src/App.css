@@ -104,3 +104,50 @@ h1 em,.features-section h2 em{font-style:normal;color:#08bdf7}
 .manual-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}.manual-kicker{color:#10c9ff;font-weight:800;font-size:11px;letter-spacing:1.5px}.manual-heading h2{margin:5px 0;font-size:24px;color:#f3f7ff}.manual-heading p{font-size:12px;color:#b7c6d9}.manual-total{border:1px solid #087fc4;background:#06213a;padding:12px 18px;border-radius:13px;min-width:190px}.manual-total small{display:block;color:#9db6d2;font-size:10px;letter-spacing:1px}.manual-total strong{display:block;color:#12d4ff;font-size:24px;margin-top:4px}.parts-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.part-card{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #2a4562;border-radius:14px;background:linear-gradient(130deg,#0b1a2b,#06111f);min-width:0}.part-icon{font-size:26px}.part-name{font-size:12px;font-weight:800;color:#dce8f8}.part-card select{width:100%;min-height:42px;border:1px solid #344b65;border-radius:9px;background:#030c18;color:#eaf3ff;font-size:11px;padding:7px;max-width:100%}.part-card option{background:#061324;color:white}.part-price{color:#12d4ff;font-size:15px}.compat-status{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;padding:13px 15px;border-radius:11px;font-size:12px}.compat-status.good{border:1px solid #147a5b;background:#06271f;color:#72f0bd}.compat-status.warning{border:1px solid #986d20;background:#2a1e08;color:#ffd27b}.compat-status span{width:100%}.parts-note{color:#91a7c0;font-size:10px;line-height:1.5;margin:10px 0 0}
 @media(max-width:900px){.manual-builder{margin:0 18px 24px}.parts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.manual-builder{margin:0 12px 22px;padding:15px}.manual-heading{align-items:flex-start;flex-direction:column}.manual-total{width:100%}.parts-grid{grid-template-columns:1fr}}
+
+/* Guided landing and separated tool pages */
+.brand-button{border:0;background:transparent;color:inherit;padding:0;cursor:pointer}
+nav button{border:0;background:transparent;color:#dbe4f3;font-size:13px;font-weight:650;cursor:pointer;padding:8px 0}
+nav button:hover,nav button.nav-active{color:#08c5ff}
+.welcome-hero{max-width:1240px;min-height:420px;margin:0 auto;padding:42px 28px 24px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;position:relative}
+.welcome-copy{z-index:2;padding:4px 0 0 8px}
+.welcome-hero h1{font-size:clamp(38px,4.2vw,58px);line-height:1.08;letter-spacing:-2.3px;font-weight:900;margin:17px 0}
+.welcome-hero h1 em,.subpage h1 em{font-style:normal;color:#08bdf7}
+.welcome-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.welcome-note{font-size:11px;color:#9db5cf;margin-top:18px}
+.intro-section,.home-info,.subpage{max-width:1240px;margin:0 auto;padding:20px 28px 28px}
+.intro-title{text-align:center;margin:0 auto 22px}
+.intro-title h2{font-size:clamp(25px,3vw,34px);letter-spacing:-1px;margin:8px 0}
+.intro-title p,.subpage-top p{color:#aebfd4;font-size:13px;line-height:1.6;margin:0 auto;max-width:650px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.choice-card{position:relative;text-align:left;min-height:250px;padding:22px;border:1px solid #294765;border-radius:18px;background:linear-gradient(145deg,#0b1c30,#06111f);color:#eff6ff;display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,border-color .2s,box-shadow .2s}
+.choice-card:hover{transform:translateY(-4px);border-color:#08bdf7;box-shadow:0 12px 35px #008cff18}
+.choice-tag{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#0dcaff;border:1px solid #17668e;border-radius:99px;padding:6px 9px;background:#062036}
+.choice-icon{font-size:34px;color:#11caff;margin:17px 0 8px}
+.choice-card h3{font-size:18px;letter-spacing:-.4px;margin:0 0 9px}
+.choice-card p{font-size:12px;color:#aebfd4;line-height:1.6;margin:0}
+.choice-link{margin-top:auto;padding-top:17px;color:#12caff;font-size:12px;font-weight:800}
+.home-info{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:0}
+.home-info>div{display:flex;gap:12px;padding:17px;border:1px solid #263f5a;border-radius:14px;background:#071321}
+.info-icon{font-size:24px;color:#0bcaff}.home-info h3{font-size:13px;margin:0 0 5px}.home-info p{font-size:11px;color:#aebfd4;line-height:1.55;margin:0}
+.text-link{grid-column:1/-1;justify-self:center;border:0;background:transparent;color:#10caff;font-weight:800;font-size:12px;cursor:pointer;padding:8px}
+.subpage{padding-top:28px;min-height:65vh}
+.subpage-top{margin:0 auto 24px;max-width:900px;text-align:center}
+.subpage-top .back-button{display:block;margin:0 auto 22px}
+.back-button{border:1px solid #314b67;background:#081727;color:#d9e9fb;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer}
+.back-button:hover{border-color:#08bdf7;color:#08bdf7}
+.subpage h1{font-size:clamp(32px,4vw,48px);letter-spacing:-1.8px;margin:10px 0}
+.subpage .assistant-panel,.subpage .manual-builder{margin:0 auto 25px}
+.ready-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto 30px}
+.ready-card{padding:22px;border:1px solid #294765;border-radius:18px;background:linear-gradient(145deg,#0b1c30,#06111f)}
+.ready-art{font-size:58px;margin:5px 0 15px;text-align:center;padding:20px;background:radial-gradient(ellipse,#064d8a55,transparent 70%)}
+.ready-card h2{font-size:20px;margin:12px 0 7px}.ready-card p{font-size:12px;color:#afc0d4;margin:0 0 18px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin:0 auto 18px}
+.guide-grid article{padding:20px;border:1px solid #294765;border-radius:16px;background:linear-gradient(145deg,#0b1c30,#06111f)}
+.guide-grid article>span{color:#0bcaff;font-size:12px;font-weight:900;letter-spacing:1px}
+.guide-grid h2{font-size:17px;margin:9px 0}.guide-grid p{font-size:12px;color:#afc0d4;line-height:1.6;margin:0}
+.guide-disclaimer{max-width:900px;margin:0 auto 18px;padding:17px;border:1px solid #795d2a;background:#211a0b;border-radius:13px;color:#ffdb91;font-size:12px}
+.guide-disclaimer p{line-height:1.6;margin:7px 0 0;color:#d9c69d}
+.guide-start{display:flex;margin:0 auto 25px}
+@media(max-width:900px){.welcome-hero{padding:32px 20px;grid-template-columns:1fr .8fr}.intro-section,.home-info,.subpage{padding-left:18px;padding-right:18px}.choice-grid{gap:12px}.choice-card{padding:17px;min-height:245px}}
+@media(max-width:650px){.welcome-hero{grid-template-columns:1fr;padding:28px 18px 8px}.welcome-copy{padding:0}.welcome-hero h1{font-size:42px}.welcome-hero .tower-scene{height:280px;margin-top:-6px}.welcome-hero .neon-z{font-size:230px}.welcome-hero .tower{transform:scale(.82) perspective(700px) rotateY(-9deg)}.welcome-actions{gap:9px}.intro-section,.home-info,.subpage{padding-left:12px;padding-right:12px}.choice-grid,.home-info,.ready-grid,.guide-grid{grid-template-columns:1fr}.choice-card{min-height:210px}.home-info>div{padding:14px}.subpage{padding-top:20px}.subpage-top p{font-size:12px}}
