@@ -1,107 +1,406 @@
-import { useState } from "react";
+import React, { useMemo, useState } from "react";
 import "./App.css";
 
-const usageOptions = [
-  { title: "Oyun", icon: "🎮", detail: "Oyun deneyimi" },
-  { title: "Yayın", icon: "◉", detail: "Canlı yayın" },
-  { title: "Video Düzenleme", icon: "▣", detail: "Video üretimi" },
-  { title: "Yazılım Geliştirme", icon: "</>", detail: "Kodlama" },
+const purposes = [
+  { id: "gaming", label: "Oyun", icon: "🎮" },
+  { id: "stream", label: "Yayın", icon: "◉" },
+  { id: "video", label: "Video Düzenleme", icon: "▣" },
+  { id: "software", label: "Yazılım Geliştirme", icon: "</>" },
 ];
 
-function Logo() {
+const readySystems = [
+  {
+    title: "Oyun Sistemi",
+    description: "Yüksek FPS, akıcı oyun deneyimi.",
+    image: "🎮",
+    accent: "cyan",
+  },
+  {
+    title: "İçerik Üretim Sistemi",
+    description: "Video düzenleme, yayın ve üretkenlik.",
+    image: "📷",
+    accent: "purple",
+  },
+];
+
+function Brand() {
   return (
-    <div className="logo">
-      <span className="logo-mark">Z</span>
+    <a className="brand" href="#top" aria-label="ZETUKAİ ana sayfa">
+      <span className="brand-mark">Z</span>
       <span>ZETUKAİ</span>
+    </a>
+  );
+}
+
+function PcTower() {
+  return (
+    <div
+      className="tower-scene"
+      aria-label="Neon mavi ışıklı bilgisayar kasası"
+    >
+      <div className="neon-z">Z</div>
+
+      <div className="tower">
+        <div className="tower-top">
+          <span />
+        </div>
+
+        <div className="tower-glass">
+          <div className="motherboard" />
+
+          <div className="gpu">
+            <b>ZETUKAI</b>
+          </div>
+
+          <div className="cooler">
+            <span>Z</span>
+          </div>
+
+          <div className="fan fan-one">
+            <i />
+          </div>
+
+          <div className="fan fan-two">
+            <i />
+          </div>
+        </div>
+
+        <div className="tower-front">
+          <div className="front-fan">
+            <i />
+          </div>
+
+          <div className="front-fan">
+            <i />
+          </div>
+
+          <div className="front-fan">
+            <i />
+          </div>
+        </div>
+
+        <div className="tower-foot" />
+      </div>
+
+      <div className="tower-label">
+        ZETUKAI <span>●</span>
+      </div>
+
+      <div className="glow-floor" />
     </div>
   );
 }
 
-function App() {
+function Assistant() {
   const [budget, setBudget] = useState("50000");
-  const [usage, setUsage] = useState("Oyun");
-  const [showResult, setShowResult] = useState(false);
+  const [purpose, setPurpose] = useState("gaming");
+  const [result, setResult] = useState(false);
+
+  const numericBudget = Number(budget.replace(/\D/g, "")) || 0;
+
+  const suggestion = useMemo(() => {
+    if (numericBudget < 25000) {
+      return {
+        cpu: "Ryzen 5 5600",
+        gpu: "Radeon RX 6600 / RTX 3050",
+        ram: "16 GB DDR4",
+        note: "Giriş seviyesi, dengeli oyun sistemi",
+      };
+    }
+
+    if (numericBudget < 45000) {
+      return {
+        cpu: "Ryzen 5 7500F",
+        gpu: "Radeon RX 7700 XT / RTX 4060 Ti",
+        ram: "32 GB DDR5",
+        note: "1080p ve 1440p için güçlü seçenek",
+      };
+    }
+
+    if (numericBudget < 75000) {
+      return {
+        cpu: "Ryzen 7 7800X3D",
+        gpu: "RTX 4070 SUPER / RX 7900 GRE",
+        ram: "32 GB DDR5",
+        note: "Yüksek FPS ve 1440p deneyimi",
+      };
+    }
+
+    return {
+      cpu: "Ryzen 7 9800X3D",
+      gpu: "RTX 4080 SUPER sınıfı",
+      ram: "32–64 GB DDR5",
+      note: "Üst seviye oyun ve üretim performansı",
+    };
+  }, [numericBudget]);
 
   return (
-    <div className="site-shell">
-      <header className="navbar">
-        <a href="#top" className="brand-link"><Logo /></a>
-        <nav className="nav-links">
-          <a href="#builder">PC Toplama Asistanı</a>
-          <a href="#features">Özellikler</a>
-          <a href="#builds">Hazır Sistemler</a>
-        </nav>
-        <a href="#builder" className="nav-cta">Hemen Başla <span>↗</span></a>
+    <section className="assistant-panel" id="builder">
+      <div className="assistant-heading">
+        <div className="section-title">
+          <span className="chip-icon">▦</span>
+          <h2>PC Toplama Asistanı</h2>
+        </div>
+
+        <p>Bütçene ve ihtiyacına göre en uygun sistemi oluştur.</p>
+      </div>
+
+      <div className="assistant-grid">
+        <div className="budget-area">
+          <div className="step">
+            <span>1</span>
+
+            <div>
+              <b>Bütçen</b>
+              <small>Ne kadar bütçen var?</small>
+            </div>
+          </div>
+
+          <label className="budget-input">
+            <input
+              value={budget}
+              inputMode="numeric"
+              onChange={(e) => {
+                setBudget(e.target.value.replace(/[^\d]/g, ""));
+                setResult(false);
+              }}
+              aria-label="Bütçe TL"
+            />
+
+            <strong>₺</strong>
+          </label>
+        </div>
+
+        <div className="purpose-area">
+          <div className="step">
+            <span>2</span>
+
+            <div>
+              <b>Kullanım Amacı</b>
+              <small>Bu sistemi ne için kullanacaksın?</small>
+            </div>
+          </div>
+
+          <div className="purpose-options">
+            {purposes.map((item) => (
+              <button
+                type="button"
+                key={item.id}
+                className={`purpose-card ${
+                  purpose === item.id ? "selected" : ""
+                }`}
+                onClick={() => {
+                  setPurpose(item.id);
+                  setResult(false);
+                }}
+              >
+                <span>{item.icon}</span>
+                <b>{item.label}</b>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="action-area">
+          <button
+            className="primary-button create-button"
+            onClick={() => setResult(true)}
+          >
+            ✦ Sistem Önerisini Oluştur <span>↗</span>
+          </button>
+
+          <small className="verified">
+            ✓ YZ tarafından optimize edilmiş öneri
+          </small>
+        </div>
+      </div>
+
+      {result && (
+        <div className="recommendation" aria-live="polite">
+          <div>
+            <span className="recommend-tag">ZETUKAİ ÖNERİSİ</span>
+
+            <h3>{suggestion.note}</h3>
+
+            <p>
+              <b>İşlemci:</b> {suggestion.cpu}　
+              <b>Ekran kartı:</b> {suggestion.gpu}　
+              <b>RAM:</b> {suggestion.ram}
+            </p>
+
+            <p className="disclaimer">
+              Bu öneri örnek bileşen sınıflarına dayanır. Güncel fiyat ve parça
+              uyumluluğunu satın almadan önce kontrol et.
+            </p>
+          </div>
+
+          <button
+            className="secondary-button"
+            onClick={() => setResult(false)}
+          >
+            Kapat
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default function App() {
+  return (
+    <div className="site-shell" id="top">
+      <header className="topbar">
+        <div className="nav-inner">
+          <Brand />
+
+          <div className="nav-divider" />
+
+          <nav>
+            <a href="#builder">PC Toplama Asistanı</a>
+            <a href="#features">Özellikler</a>
+            <a href="#systems">Hazır Sistemler</a>
+          </nav>
+
+          <a className="nav-cta" href="#builder">
+            Hemen Başla <span>↗</span>
+          </a>
+        </div>
       </header>
 
-      <main id="top">
+      <main>
         <section className="hero">
           <div className="hero-copy">
-            <div className="status-pill"><span className="pulse-dot" /> YAPAY ZEKÂ DESTEKLİ PC TOPLAMA</div>
-            <h1>Hayalindeki<br />Sistemi, <span>Yapay Zekâ</span><br />ile Topla.</h1>
+            <div className="eyebrow">
+              <span />
+              YAPAY ZEKÂ DESTEKLİ PC TOPLAMA
+            </div>
+
+            <h1>
+              Hayalindeki
+              <br />
+              Sistemi, <em>Yapay Zekâ</em>
+              <br />
+              ile Topla.
+            </h1>
+
             <p className="hero-description">
-              Bütçeni belirle, kullanım amacını seç. ZETUKAİ senin için
-              en uyumlu ve en iyi performanslı bilgisayar sistemini önerir.
+              Bütçeni belirle, kullanım amacını seç. ZETUKAİ senin için en
+              uyumlu ve en iyi performanslı bilgisayar sistemini önerir.
             </p>
-            <div className="hero-actions">
-              <a className="button-primary" href="#builder"><span className="button-icon">▦</span> PC Toplamaya Başla <span>↗</span></a>
-              <a className="button-secondary" href="#builds"><span>▦</span> Hazır Sistemleri İncele</a>
+
+            <div className="hero-buttons">
+              <a className="primary-button" href="#builder">
+                ▦　PC Toplamaya Başla <span>↗</span>
+              </a>
+
+              <a className="secondary-button" href="#systems">
+                ▦　Hazır Sistemleri İncele
+              </a>
             </div>
+
             <div className="hero-stats">
-              <div className="stat"><span className="stat-icon">ϟ</span><div><strong>YZ Destekli</strong><small>Akıllı Öneriler</small></div></div>
-              <div className="stat"><span className="stat-icon">⬡</span><div><strong>%100</strong><small>Parça Uyumluluğu*</small></div></div>
-              <div className="stat"><span className="stat-icon">∞</span><div><strong>Sınırsız</strong><small>Sistem Kombinasyonu</small></div></div>
-            </div>
-          </div>
+              <div>
+                <span className="stat-symbol">ϟ</span>
+                <b>YZ Destekli</b>
+                <small>Akıllı Öneriler</small>
+              </div>
 
-          <div className="hero-art" aria-label="ZETUKAİ neon RGB bilgisayar kasası görseli">
-            <img src="/zetukai-pc.png" alt="ZETUKAİ neon mavi RGB oyun bilgisayarı ve akıllı sistem analizi" />
-          </div>
-        </section>
+              <div>
+                <span className="stat-symbol">⬡</span>
+                <b>%100</b>
+                <small>Parça Uyumluluğu*</small>
+              </div>
 
-        <section className="builder-panel" id="builder">
-          <div className="panel-heading">
-            <div><span className="panel-icon">▦</span><h2>PC Toplama Asistanı</h2></div>
-            <p>Bütçene ve ihtiyacına göre sistemini şekillendir.</p>
-          </div>
-          <div className="builder-content">
-            <div className="budget-column">
-              <div className="step-title"><span className="step-number">1</span><div><b>Bütçen</b><small>Ne kadar bütçen var?</small></div></div>
-              <label className="budget-field"><input type="number" min="1" value={budget} onChange={(e) => { setBudget(e.target.value); setShowResult(false); }} aria-label="Bütçe" /><span>₺</span></label>
-            </div>
-            <div className="usage-column">
-              <div className="step-title"><span className="step-number">2</span><div><b>Kullanım Amacı</b><small>Bu sistemi ne için kullanacaksın?</small></div></div>
-              <div className="usage-grid">
-                {usageOptions.map((item) => <button key={item.title} className={`usage-option ${usage === item.title ? "selected" : ""}`} onClick={() => { setUsage(item.title); setShowResult(false); }}><span className="usage-icon">{item.icon}</span><span>{item.title}</span>{usage === item.title && <i className="selected-check">✓</i>}</button>)}
+              <div>
+                <span className="stat-symbol">∞</span>
+                <b>Sınırsız</b>
+                <small>Sistem Kombinasyonu</small>
               </div>
             </div>
-            <div className="submit-column">
-              <button className="button-primary create-button" onClick={() => setShowResult(true)} disabled={!budget || Number(budget) <= 0}>✦ Sistem Önerisini Oluştur ↗</button>
-              <small className="submit-note"><span>✓</span> Yapay zekâ destekli öneri</small>
-            </div>
           </div>
-          {showResult && <div className="result-box"><b>✦ Talebin hazır!</b><p>{Number(budget).toLocaleString("tr-TR")} TL bütçe ve “{usage}” kullanım amacı seçildi.</p><small>Bu prototip henüz gerçek bileşenleri veya güncel fiyatları getirmiyor. Bunları sonraki geliştirme aşamasında bağlayacağız.</small></div>}
+
+          <PcTower />
         </section>
+
+        <Assistant />
 
         <section className="features-section" id="features">
-          <h2 className="section-title">ZETUKAİ ile <span>Neler Yapabilirsin?</span></h2>
+          <h2>
+            ZETUKAİ ile <em>Neler Yapabilirsin?</em>
+          </h2>
+
           <div className="feature-grid">
-            <article className="feature-card"><div className="feature-icon">▦</div><div><h3>Yapay Zekâ Önerileri</h3><p>Bütçene ve kullanımına göre uygun bileşenleri önerir.</p></div></article>
-            <article className="feature-card"><div className="feature-icon">◇</div><div><h3>Parça Uyumluluğu</h3><p>Bileşenlerin birbiriyle uyumlu olmasına yardımcı olur.</p></div></article>
-            <article className="feature-card"><div className="feature-icon">▥</div><div><h3>Fiyat Karşılaştırması</h3><p>Parça fiyatlarını ve sistem maliyetini karşılaştırmanı sağlar.</p></div></article>
+            <article className="feature-card">
+              <span className="feature-icon">▦</span>
+
+              <div>
+                <h3>Yapay Zekâ Önerileri</h3>
+                <p>
+                  Bütçene ve kullanımına göre en uygun bileşenleri önerir.
+                </p>
+              </div>
+            </article>
+
+            <article className="feature-card">
+              <span className="feature-icon">▱</span>
+
+              <div>
+                <h3>Parça Uyumluluğu</h3>
+                <p>
+                  Tüm bileşenlerin birbiriyle uyumlu olmasına yardımcı olur.
+                </p>
+              </div>
+            </article>
+
+            <article className="feature-card">
+              <span className="feature-icon">▥</span>
+
+              <div>
+                <h3>Fiyat Karşılaştırması</h3>
+                <p>
+                  Güncel fiyatlarla performans/fiyat oranını değerlendir.
+                </p>
+              </div>
+            </article>
           </div>
         </section>
 
-        <section className="ready-section" id="builds">
-          <div className="ready-heading"><h2>Hazır Sistemler</h2><p>Farklı ihtiyaçlara göre sistem fikirleri.</p></div>
-          <a className="ready-card gaming-card" href="#builder"><div className="ready-art game-art"><span>🎮</span></div><div><small>OYUN</small><h3>Oyun Sistemi</h3><p>Akıcı oyun deneyimi ve yüksek performans.</p></div><span className="ready-arrow">→</span></a>
-          <a className="ready-card creator-card" href="#builder"><div className="ready-art creator-art"><span>🎬</span></div><div><small>ÜRETİM</small><h3>İçerik Üretim Sistemi</h3><p>Video düzenleme, yayın ve üretkenlik.</p></div><span className="ready-arrow">→</span></a>
+        <section className="systems-section" id="systems">
+          <div className="systems-heading">
+            <h2>Hazır Sistemler</h2>
+            <p>
+              Farklı ihtiyaçlara göre hazırlanmış, optimize edilmiş sistemler.
+            </p>
+          </div>
+
+          <div className="systems-grid">
+            {readySystems.map((system) => (
+              <a
+                className={`system-card ${system.accent}`}
+                href="#builder"
+                key={system.title}
+              >
+                <div className="system-art">{system.image}</div>
+
+                <div>
+                  <h3>{system.title}</h3>
+                  <p>{system.description}</p>
+                </div>
+
+                <span className="system-arrow">→</span>
+              </a>
+            ))}
+          </div>
         </section>
       </main>
 
-      <footer className="footer"><Logo /><p>Hayalindeki Sistemi, Yapay Zekâ ile Topla.</p><span>© 2026 ZETUKAİ</span></footer>
+      <footer className="footer">
+        <Brand />
+
+        <p>Hayalindeki Sistemi, Yapay Zekâ ile Topla.</p>
+
+        <span>© 2026 ZETUKAİ</span>
+      </footer>
     </div>
   );
 }
-
-export default App;
