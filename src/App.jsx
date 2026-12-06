@@ -99,40 +99,35 @@ function Assistant() {
   const numericBudget = Number(budget.replace(/\D/g, "")) || 0;
 
   const suggestion = useMemo(() => {
-    if (numericBudget < 25000) {
-      return {
-        cpu: "Ryzen 5 5600",
-        gpu: "Radeon RX 6600 / RTX 3050",
-        ram: "16 GB DDR4",
-        note: "Giriş seviyesi, dengeli oyun sistemi",
-      };
-    }
-
-    if (numericBudget < 45000) {
-      return {
-        cpu: "Ryzen 5 7500F",
-        gpu: "Radeon RX 7700 XT / RTX 4060 Ti",
-        ram: "32 GB DDR5",
-        note: "1080p ve 1440p için güçlü seçenek",
-      };
-    }
-
-    if (numericBudget < 75000) {
-      return {
-        cpu: "Ryzen 7 7800X3D",
-        gpu: "RTX 4070 SUPER / RX 7900 GRE",
-        ram: "32 GB DDR5",
-        note: "Yüksek FPS ve 1440p deneyimi",
-      };
-    }
-
-    return {
-      cpu: "Ryzen 7 9800X3D",
-      gpu: "RTX 4080 SUPER sınıfı",
-      ram: "32–64 GB DDR5",
-      note: "Üst seviye oyun ve üretim performansı",
+    const tier = numericBudget < 25000 ? 0 : numericBudget < 45000 ? 1 : numericBudget < 75000 ? 2 : 3;
+    const profiles = {
+      gaming: [
+        {cpu:"Ryzen 5 5600",gpu:"Radeon RX 6600 sınıfı",ram:"16 GB DDR4",note:"Başlangıç seviyesi 1080p oyun sistemi"},
+        {cpu:"Ryzen 5 7500F",gpu:"Radeon RX 7700 XT sınıfı",ram:"32 GB DDR5",note:"Dengeli 1080p / 1440p oyun sistemi"},
+        {cpu:"Ryzen 7 7800X3D",gpu:"RTX 4070 SUPER sınıfı",ram:"32 GB DDR5",note:"Yüksek FPS odaklı oyun sistemi"},
+        {cpu:"Ryzen 7 9800X3D",gpu:"RTX 4080 SUPER sınıfı",ram:"32–64 GB DDR5",note:"Üst seviye oyun performansı"}
+      ],
+      stream: [
+        {cpu:"Ryzen 5 5600",gpu:"RX 6600 sınıfı",ram:"16 GB DDR4",note:"Başlangıç yayın ve oyun sistemi"},
+        {cpu:"Ryzen 7 7700",gpu:"RTX 4060 Ti sınıfı",ram:"32 GB DDR5",note:"Oyun ve yayın için dengeli sistem"},
+        {cpu:"Ryzen 7 7800X3D",gpu:"RTX 4070 SUPER sınıfı",ram:"32 GB DDR5",note:"Yüksek kaliteli oyun ve yayın"},
+        {cpu:"Ryzen 9 9900X",gpu:"RTX 4080 SUPER sınıfı",ram:"64 GB DDR5",note:"Gelişmiş yayın ve çoklu görev sistemi"}
+      ],
+      video: [
+        {cpu:"Ryzen 5 5600",gpu:"RX 6600 sınıfı",ram:"16 GB DDR4",note:"Temel video düzenleme sistemi"},
+        {cpu:"Ryzen 7 7700",gpu:"RTX 4060 Ti sınıfı",ram:"32 GB DDR5",note:"1080p / orta ölçekli video işleme"},
+        {cpu:"Ryzen 9 7900",gpu:"RTX 4070 SUPER sınıfı",ram:"32–64 GB DDR5",note:"Yüksek çözünürlüklü kurgu için güçlü sistem"},
+        {cpu:"Ryzen 9 9900X",gpu:"RTX 4080 SUPER sınıfı",ram:"64 GB DDR5",note:"Yoğun video üretimi için üst seviye"}
+      ],
+      software: [
+        {cpu:"Ryzen 5 5600",gpu:"RX 6600 sınıfı",ram:"16 GB DDR4",note:"Öğrenme ve başlangıç geliştirme sistemi"},
+        {cpu:"Ryzen 5 7600",gpu:"RTX 4060 sınıfı",ram:"32 GB DDR5",note:"Geliştirme ve çoklu görev için dengeli"},
+        {cpu:"Ryzen 7 7700",gpu:"RTX 4070 sınıfı",ram:"32 GB DDR5",note:"Derleme, sanal makineler ve üretkenlik"},
+        {cpu:"Ryzen 9 9900X",gpu:"RTX 4080 sınıfı",ram:"64 GB DDR5",note:"Yoğun geliştirme ve sanallaştırma"}
+      ]
     };
-  }, [numericBudget]);
+    return profiles[purpose]?.[tier] || profiles.gaming[tier];
+  }, [numericBudget, purpose]);
 
   return (
     <section className="assistant-panel" id="builder">
@@ -210,7 +205,7 @@ function Assistant() {
           </button>
 
           <small className="verified">
-            ✓ YZ tarafından optimize edilmiş öneri
+            ✓ Bütçe ve kullanım amacına göre örnek öneri
           </small>
         </div>
       </div>
@@ -218,7 +213,7 @@ function Assistant() {
       {result && (
         <div className="recommendation" aria-live="polite">
           <div>
-            <span className="recommend-tag">ZETUKAİ ÖNERİSİ</span>
+            <span className="recommend-tag">ZETUKAİ ÖRNEK SİSTEM ÖNERİSİ</span>
 
             <h3>{suggestion.note}</h3>
 
@@ -229,7 +224,7 @@ function Assistant() {
             </p>
 
             <p className="disclaimer">
-              Bu öneri örnek bileşen sınıflarına dayanır. Güncel fiyat ve parça
+              Bu çıktı gerçek zamanlı yapay zekâ veya mağaza verisi kullanmaz; örnek bileşen sınıflarına dayanır. Güncel fiyat ve parça
               uyumluluğunu satın almadan önce kontrol et.
             </p>
           </div>
