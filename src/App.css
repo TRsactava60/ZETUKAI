@@ -176,3 +176,22 @@ nav button:hover,nav button.nav-active{color:#08c5ff}
 .ready-card .secondary-button{min-height:39px;padding:0 14px;font-size:11px}
 @media(max-width:900px){.workflow-strip{padding-left:18px;padding-right:18px}.workflow-steps{gap:10px}.workflow-steps article{padding:16px}}
 @media(max-width:650px){.workflow-strip{padding:10px 12px 22px}.workflow-steps{grid-template-columns:1fr}.workflow-steps article{min-height:112px}.workflow-head h2{font-size:25px}.ready-grid{grid-template-columns:1fr}}
+
+/* Landing page hierarchy refinement: shorter hero, tools visible sooner */
+.welcome-hero{min-height:330px;padding:24px 28px 14px;gap:12px}
+.welcome-copy{padding-left:8px}
+.welcome-hero h1{font-size:clamp(42px,4vw,54px);line-height:1.04;letter-spacing:-2px;margin:13px 0 12px;max-width:610px}
+.welcome-hero .hero-description{font-size:13px;line-height:1.65;max-width:560px;color:#bdcde0;margin:0}
+.welcome-actions{margin-top:16px}
+.welcome-note{font-size:10px;margin-top:12px;color:#9cb5cf}
+.welcome-hero .tower-scene{height:315px}
+.intro-section{padding-top:12px;padding-bottom:22px}
+.intro-title{margin-bottom:17px}
+.intro-title h2{font-size:clamp(25px,2.5vw,31px);margin:6px 0}
+.intro-title p{font-size:12px}
+.choice-card{min-height:220px;padding:20px}
+.choice-icon{font-size:30px;margin:12px 0 7px}
+.choice-card h3{font-size:16px}
+.choice-card p{font-size:11px}
+@media(max-width:900px){.welcome-hero{min-height:300px;padding:22px 18px 10px;grid-template-columns:1fr .82fr}.welcome-hero h1{font-size:clamp(36px,4.4vw,48px)}.welcome-hero .tower-scene{height:275px}.intro-section{padding-left:18px;padding-right:18px}}
+@media(max-width:650px){.welcome-hero{min-height:0;grid-template-columns:1fr;padding:24px 18px 4px}.welcome-hero h1{font-size:39px;letter-spacing:-1.6px;margin:12px 0}.welcome-hero .hero-description{font-size:12px;max-width:none}.welcome-hero .tower-scene{height:225px;margin-top:-4px}.welcome-hero .neon-z{font-size:205px}.welcome-actions{display:grid;grid-template-columns:1fr 1fr}.welcome-actions button{padding:11px 10px;font-size:11px}.welcome-note{line-height:1.6}.intro-section{padding-top:8px}.intro-title{margin-bottom:13px}.choice-card{min-height:190px}}
