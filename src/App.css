@@ -195,3 +195,66 @@ nav button:hover,nav button.nav-active{color:#08c5ff}
 .choice-card p{font-size:11px}
 @media(max-width:900px){.welcome-hero{min-height:300px;padding:22px 18px 10px;grid-template-columns:1fr .82fr}.welcome-hero h1{font-size:clamp(36px,4.4vw,48px)}.welcome-hero .tower-scene{height:275px}.intro-section{padding-left:18px;padding-right:18px}}
 @media(max-width:650px){.welcome-hero{min-height:0;grid-template-columns:1fr;padding:24px 18px 4px}.welcome-hero h1{font-size:39px;letter-spacing:-1.6px;margin:12px 0}.welcome-hero .hero-description{font-size:12px;max-width:none}.welcome-hero .tower-scene{height:225px;margin-top:-4px}.welcome-hero .neon-z{font-size:205px}.welcome-actions{display:grid;grid-template-columns:1fr 1fr}.welcome-actions button{padding:11px 10px;font-size:11px}.welcome-note{line-height:1.6}.intro-section{padding-top:8px}.intro-title{margin-bottom:13px}.choice-card{min-height:190px}}
+
+/* ZETUKAI premium design direction · Build Lab */
+:root{--zk-bg:#07111f;--zk-surface:#0d1b2b;--zk-surface-2:#102337;--zk-border:#20384f;--zk-cyan:#31d6ff;--zk-lime:#b6f36b;--zk-muted:#9db0c7;--zk-text:#f3f7fc}
+body{background:var(--zk-bg);color:var(--zk-text)}
+.site-shell{background:radial-gradient(ellipse at 50% -12%,#0c2740 0%,var(--zk-bg) 48%)}
+.topbar{background:#07111fe8;border-bottom:1px solid #20384f;backdrop-filter:blur(18px)}
+.nav-inner{max-width:1320px}
+.brand-mark{border-color:var(--zk-cyan);color:var(--zk-cyan);box-shadow:inset 0 0 12px #31d6ff13}
+.nav-cta{background:var(--zk-cyan);color:#06111f;border-radius:10px;font-weight:850}
+.welcome-hero{max-width:1320px;min-height:370px;padding:42px 36px 30px;grid-template-columns:minmax(0,1fr) minmax(420px,.94fr);gap:36px}
+.welcome-copy{padding:0;max-width:610px}
+.welcome-hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #24506b;background:#0b2538;border-radius:999px;color:var(--zk-cyan);font-size:10px;letter-spacing:1.1px;font-weight:850}
+.welcome-hero .eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--zk-lime);box-shadow:0 0 9px #b6f36b77}
+.welcome-hero h1{font-size:clamp(42px,4vw,58px);line-height:1.04;letter-spacing:-2.2px;margin:20px 0 14px;max-width:600px}
+.welcome-hero h1 em{color:var(--zk-cyan)}
+.welcome-hero .hero-description{max-width:560px;font-size:15px;line-height:1.7;color:#b4c5d9}
+.welcome-actions{gap:12px;margin-top:22px}
+.welcome-actions .primary-button{background:var(--zk-cyan);color:#07111f;border-radius:10px;font-weight:850;box-shadow:none}
+.welcome-actions .secondary-button{border:1px solid #29445d;background:#102337;color:#eaf3fc;border-radius:10px}
+.welcome-note{font-size:11px;letter-spacing:.1px;color:#8da4bf;margin-top:15px}
+.welcome-hero .tower-scene{height:340px;border:1px solid #214865;border-radius:24px;background:radial-gradient(ellipse at 55% 60%,#0a355c 0%,#0b1b2c 55%,#091522 100%);overflow:hidden}
+.welcome-hero .neon-z{color:#31d6ff;opacity:.12;text-shadow:none}
+.welcome-hero .tower{filter:drop-shadow(0 12px 25px #00aaff20)}
+.welcome-hero .tower-label{border-color:#2b5975;background:#0b1c2b;color:#b6f36b}
+.intro-section{max-width:1320px;padding:20px 36px 26px}
+.intro-title{text-align:left;margin:0 0 20px}
+.intro-title h2{font-size:clamp(27px,3vw,34px);letter-spacing:-1.2px;margin:8px 0}
+.intro-title p{font-size:13px;color:var(--zk-muted);margin:0}
+.choice-grid{gap:14px}
+.choice-card{min-height:220px;border-color:var(--zk-border);border-radius:16px;background:linear-gradient(145deg,#0d1b2b,#091522);padding:21px;box-shadow:none}
+.choice-card:hover{border-color:#2c91b7;box-shadow:0 14px 36px #0002;transform:translateY(-2px)}
+.choice-tag{background:#0b2538;border-color:#24506b;color:var(--zk-cyan);letter-spacing:1px}
+.choice-icon{margin:13px 0 8px;color:var(--zk-cyan)}
+.choice-card h3{font-size:18px;letter-spacing:-.4px}
+.choice-card p{font-size:12px;line-height:1.7;color:#a6b8cd}
+.choice-link{color:var(--zk-cyan)}
+.workflow-strip{max-width:1250px;padding:20px 36px 30px}
+.workflow-head{text-align:left;margin-bottom:17px}
+.workflow-head h2{font-size:29px;letter-spacing:-1.1px}
+.workflow-steps article{background:#0d1b2b;border-color:#20384f;border-radius:15px;min-height:130px}
+.workflow-steps article>span{color:var(--zk-lime)}
+.workflow-steps h3{font-size:16px}
+.platform-benefits{max-width:1250px;margin:0 auto;padding:24px 36px 32px}
+.benefits-heading{margin-bottom:18px}
+.benefits-heading h2{font-size:29px;letter-spacing:-1px;margin:8px 0}
+.benefits-heading p{font-size:13px;color:var(--zk-muted);margin:0}
+.benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.benefits-grid article{border:1px solid var(--zk-border);background:linear-gradient(145deg,#0d1b2b,#091522);border-radius:15px;padding:20px}
+.benefit-symbol{display:grid;place-items:center;width:38px;height:38px;border:1px solid #24506b;background:#0b2538;color:var(--zk-cyan);border-radius:10px;font-size:19px;margin-bottom:12px}
+.benefits-grid h3{font-size:16px;margin:0 0 7px}
+.benefits-grid p{font-size:12px;line-height:1.65;color:var(--zk-muted);margin:0}
+.home-info{max-width:1250px}
+.home-info>div{background:#0d1b2b;border-color:#20384f;border-radius:14px}
+.subpage-top h1{letter-spacing:-1.5px}
+.manual-builder,.assistant-panel{background:#0b1726;border-color:#20384f;box-shadow:none}
+.manual-total{background:#0b2538;border-color:#24506b}
+.part-card{background:#0d1b2b;border-color:#20384f;border-radius:13px}
+.part-card select{border-color:#29445d;background:#07111f}
+.compat-status.good{background:#09251e;border-color:#1d7358}
+.compat-status.warning{background:#2a200d;border-color:#85621e}
+.footer{max-width:1320px;border-color:#20384f}
+@media(max-width:900px){.welcome-hero{grid-template-columns:1fr .8fr;padding:28px 20px;gap:20px}.welcome-hero .tower-scene{height:280px}.intro-section,.workflow-strip,.platform-benefits{padding-left:20px;padding-right:20px}.benefits-grid{gap:10px}.benefits-grid article{padding:16px}}
+@media(max-width:650px){.welcome-hero{grid-template-columns:1fr;padding:26px 16px 8px;min-height:0}.welcome-hero h1{font-size:40px;letter-spacing:-1.6px}.welcome-hero .hero-description{font-size:13px}.welcome-hero .tower-scene{height:230px;margin-top:4px}.welcome-actions{display:grid;grid-template-columns:1fr 1fr}.welcome-actions button{font-size:11px;padding:12px 9px}.intro-section,.workflow-strip,.platform-benefits{padding-left:14px;padding-right:14px}.intro-title{text-align:left}.choice-grid{grid-template-columns:1fr}.choice-card{min-height:185px}.workflow-head{text-align:left}.workflow-steps{grid-template-columns:1fr}.benefits-grid{grid-template-columns:1fr}.home-info{padding-left:14px;padding-right:14px}.home-info{grid-template-columns:1fr}}
