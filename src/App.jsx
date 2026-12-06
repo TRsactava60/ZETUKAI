@@ -246,6 +246,25 @@ function Assistant() {
   );
 }
 
+const pcParts = {
+cpu:[{id:"r5600",name:"Ryzen 5 5600 (AM4)",price:3200,socket:"AM4",icon:"🧠"},{id:"r7500f",name:"Ryzen 5 7500F (AM5)",price:5200,socket:"AM5",icon:"🧠"},{id:"r7800x3d",name:"Ryzen 7 7800X3D (AM5)",price:12500,socket:"AM5",icon:"🧠"},{id:"i514400",name:"Intel i5-14400F (LGA1700)",price:6500,socket:"LGA1700",icon:"🧠"}],
+gpu:[{id:"rx6600",name:"Radeon RX 6600 8GB",price:8500,icon:"🎮"},{id:"rtx4060",name:"GeForce RTX 4060 8GB",price:12500,icon:"🎮"},{id:"rx7700",name:"Radeon RX 7700 XT 12GB",price:18500,icon:"🎮"},{id:"rtx4070s",name:"GeForce RTX 4070 SUPER 12GB",price:26500,icon:"🎮"},{id:"rtx5080",name:"GeForce RTX 5080 16GB",price:57000,icon:"🎮"}],
+motherboard:[{id:"b450",name:"B450M AM4 / DDR4",price:2600,socket:"AM4",ram:"DDR4",icon:"🧩"},{id:"b550",name:"B550 AM4 / DDR4",price:3500,socket:"AM4",ram:"DDR4",icon:"🧩"},{id:"b650",name:"B650 AM5 / DDR5",price:5200,socket:"AM5",ram:"DDR5",icon:"🧩"},{id:"z790",name:"Z790 Intel LGA1700 / DDR5",price:8500,socket:"LGA1700",ram:"DDR5",icon:"🧩"}],
+ram:[{id:"16d4",name:"16 GB DDR4",price:1400,type:"DDR4",icon:"💾"},{id:"32d4",name:"32 GB DDR4",price:2400,type:"DDR4",icon:"💾"},{id:"32d5",name:"32 GB DDR5",price:3200,type:"DDR5",icon:"💾"},{id:"64d5",name:"64 GB DDR5",price:5900,type:"DDR5",icon:"💾"}],
+storage:[{id:"1t3",name:"1 TB NVMe Gen3",price:2200,icon:"🗄️"},{id:"1t4",name:"1 TB NVMe Gen4",price:2900,icon:"🗄️"},{id:"2t4",name:"2 TB NVMe Gen4",price:4800,icon:"🗄️"}],
+psu:[{id:"650",name:"650W 80+ Bronze",price:2200,watt:650,icon:"🔌"},{id:"750",name:"750W 80+ Gold",price:3500,watt:750,icon:"🔌"},{id:"850",name:"850W 80+ Gold",price:4600,watt:850,icon:"🔌"},{id:"1000",name:"1000W 80+ Gold",price:6200,watt:1000,icon:"🔌"}],
+case:[{id:"mesh",name:"Mesh hava akışlı kasa",price:2400,icon:"🖥️"},{id:"rgb",name:"RGB fanlı mid-tower",price:3500,icon:"🖥️"},{id:"panoramic",name:"Premium panoramik kasa",price:6500,icon:"🖥️"}],
+cooler:[{id:"air",name:"Standart hava soğutucu",price:900,icon:"❄️"},{id:"tower",name:"Çift kule hava soğutucu",price:2200,icon:"❄️"},{id:"aio240",name:"240 mm sıvı soğutma",price:3800,icon:"❄️"},{id:"aio360",name:"360 mm sıvı soğutma",price:5600,icon:"❄️"}]};
+const partLabels={cpu:"İşlemci",gpu:"Ekran kartı",motherboard:"Anakart",ram:"RAM",storage:"SSD",psu:"Güç kaynağı",case:"Kasa",cooler:"İşlemci soğutucu"};
+function ManualBuilder(){
+const [selected,setSelected]=useState({cpu:"r7500f",gpu:"rx7700",motherboard:"b650",ram:"32d5",storage:"1t4",psu:"750",case:"rgb",cooler:"tower"});
+const chosen=Object.fromEntries(Object.entries(selected).map(([k,id])=>[k,pcParts[k].find(p=>p.id===id)]));
+const total=Object.values(chosen).reduce((s,p)=>s+(p?.price||0),0);
+const fmt=n=>new Intl.NumberFormat("tr-TR").format(n)+" ₺";
+const socketOk=chosen.cpu?.socket===chosen.motherboard?.socket,ramOk=chosen.ram?.type===chosen.motherboard?.ram;
+const neededW=chosen.gpu?.id==="rtx5080"?850:["rtx4070s","rx7700"].includes(chosen.gpu?.id)?750:650,psuOk=(chosen.psu?.watt||0)>=neededW;
+return <section className="manual-builder" id="manual-builder"><div className="manual-heading"><div><span className="manual-kicker">KENDİN OLUŞTUR</span><h2>Manuel PC Toplama</h2><p>Parçaları seç, toplam fiyat anında hesaplansın.</p></div><div className="manual-total"><small>TAHMİNİ TOPLAM</small><strong>{fmt(total)}</strong></div></div><div className="parts-grid">{Object.entries(pcParts).map(([key,options])=>{const part=chosen[key];return <label className="part-card" key={key}><span className="part-icon">{part?.icon}</span><span className="part-name">{partLabels[key]}</span><select value={selected[key]} onChange={e=>setSelected(prev=>({...prev,[key]:e.target.value}))}>{options.map(o=><option value={o.id} key={o.id}>{o.name} — {fmt(o.price)}</option>)}</select><strong className="part-price">{fmt(part?.price||0)}</strong></label>})}</div><div className={socketOk&&ramOk&&psuOk?"compat-status good":"compat-status warning"}><b>{socketOk&&ramOk&&psuOk?"✓ Temel uyumluluk kontrolleri geçti":"⚠ Uyumluluk uyarısı"}</b>{!socketOk&&<span>İşlemci ve anakart soketi uyuşmuyor.</span>}{!ramOk&&<span>RAM tipi anakartla uyuşmuyor (DDR4/DDR5).</span>}{!psuOk&&<span>Ekran kartı için daha yüksek watt PSU seç.</span>}</div><p className="parts-note">Buradaki fiyatlar temsili başlangıç değerleridir, canlı mağaza fiyatı değildir. Uyumluluk denetimi temel soket/RAM/güç kontrolü yapar.</p></section>}
+
 export default function App() {
   return (
     <div className="site-shell" id="top">
@@ -323,6 +342,7 @@ export default function App() {
         </section>
 
         <Assistant />
+        <ManualBuilder />
 
         <section className="features-section" id="features">
           <h2>
