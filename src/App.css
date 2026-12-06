@@ -258,3 +258,26 @@ body{background:var(--zk-bg);color:var(--zk-text)}
 .footer{max-width:1320px;border-color:#20384f}
 @media(max-width:900px){.welcome-hero{grid-template-columns:1fr .8fr;padding:28px 20px;gap:20px}.welcome-hero .tower-scene{height:280px}.intro-section,.workflow-strip,.platform-benefits{padding-left:20px;padding-right:20px}.benefits-grid{gap:10px}.benefits-grid article{padding:16px}}
 @media(max-width:650px){.welcome-hero{grid-template-columns:1fr;padding:26px 16px 8px;min-height:0}.welcome-hero h1{font-size:40px;letter-spacing:-1.6px}.welcome-hero .hero-description{font-size:13px}.welcome-hero .tower-scene{height:230px;margin-top:4px}.welcome-actions{display:grid;grid-template-columns:1fr 1fr}.welcome-actions button{font-size:11px;padding:12px 9px}.intro-section,.workflow-strip,.platform-benefits{padding-left:14px;padding-right:14px}.intro-title{text-align:left}.choice-grid{grid-template-columns:1fr}.choice-card{min-height:185px}.workflow-head{text-align:left}.workflow-steps{grid-template-columns:1fr}.benefits-grid{grid-template-columns:1fr}.home-info{padding-left:14px;padding-right:14px}.home-info{grid-template-columns:1fr}}
+
+/* Manual configurator: clearer hierarchy and persistent summary */
+.builder-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
+.builder-categories{display:flex;flex-direction:column;gap:22px;min-width:0}
+.builder-category{padding:17px;border:1px solid #20384f;border-radius:16px;background:#091522}
+.category-heading{margin-bottom:14px}
+.category-heading>span{font-size:9px;font-weight:900;letter-spacing:1.3px;color:#31d6ff}
+.category-heading h3{font-size:18px;margin:7px 0 4px;color:#f3f7fc}
+.category-heading p{font-size:11px;color:#9db0c7;margin:0;line-height:1.55}
+.builder-category .parts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.builder-aside{position:sticky;top:82px}
+.builder-total-panel{border:1px solid #28506a;background:linear-gradient(160deg,#0d2031,#091522);border-radius:16px;padding:18px}
+.builder-total-panel h3{font-size:19px;margin:8px 0 15px}
+.summary-lines{display:flex;flex-direction:column;gap:11px}
+.summary-lines>div{display:flex;flex-direction:column;gap:3px;padding-bottom:9px;border-bottom:1px solid #1d3045}
+.summary-lines span{font-size:10px;color:#8fa6c0}
+.summary-lines b{font-size:11px;line-height:1.45;color:#e2edf9;font-weight:700}
+.summary-total{margin-top:16px;padding-top:12px;border-top:1px solid #2a4562}
+.summary-total small{display:block;font-size:10px;color:#9db0c7}
+.summary-total strong{display:block;font-size:25px;letter-spacing:-.5px;color:#31d6ff;margin-top:5px}
+.builder-total-panel>p{font-size:10px;color:#8fa6c0;margin:10px 0 0}
+@media(max-width:900px){.builder-layout{grid-template-columns:1fr}.builder-aside{position:static}.summary-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.builder-category .parts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.builder-category{padding:13px}.builder-category .parts-grid{grid-template-columns:1fr}.summary-lines{grid-template-columns:1fr}.builder-total-panel{padding:15px}}
