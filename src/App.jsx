@@ -265,162 +265,19 @@ const socketOk=chosen.cpu?.socket===chosen.motherboard?.socket,ramOk=chosen.ram?
 const neededW=chosen.gpu?.id==="rtx5080"?850:["rtx4070s","rx7700"].includes(chosen.gpu?.id)?750:650,psuOk=(chosen.psu?.watt||0)>=neededW;
 return <section className="manual-builder" id="manual-builder"><div className="manual-heading"><div><span className="manual-kicker">KENDİN OLUŞTUR</span><h2>Manuel PC Toplama</h2><p>Parçaları seç, toplam fiyat anında hesaplansın.</p></div><div className="manual-total"><small>TAHMİNİ TOPLAM</small><strong>{fmt(total)}</strong></div></div><div className="parts-grid">{Object.entries(pcParts).map(([key,options])=>{const part=chosen[key];return <label className="part-card" key={key}><span className="part-icon">{part?.icon}</span><span className="part-name">{partLabels[key]}</span><select value={selected[key]} onChange={e=>setSelected(prev=>({...prev,[key]:e.target.value}))}>{options.map(o=><option value={o.id} key={o.id}>{o.name} — {fmt(o.price)}</option>)}</select><strong className="part-price">{fmt(part?.price||0)}</strong></label>})}</div><div className={socketOk&&ramOk&&psuOk?"compat-status good":"compat-status warning"}><b>{socketOk&&ramOk&&psuOk?"✓ Temel uyumluluk kontrolleri geçti":"⚠ Uyumluluk uyarısı"}</b>{!socketOk&&<span>İşlemci ve anakart soketi uyuşmuyor.</span>}{!ramOk&&<span>RAM tipi anakartla uyuşmuyor (DDR4/DDR5).</span>}{!psuOk&&<span>Ekran kartı için daha yüksek watt PSU seç.</span>}</div><p className="parts-note">Buradaki fiyatlar temsili başlangıç değerleridir, canlı mağaza fiyatı değildir. Uyumluluk denetimi temel soket/RAM/güç kontrolü yapar.</p></section>}
 
-export default function App() {
-  return (
-    <div className="site-shell" id="top">
-      <header className="topbar">
-        <div className="nav-inner">
-          <Brand />
-
-          <div className="nav-divider" />
-
-          <nav>
-            <a href="#builder">PC Toplama Asistanı</a>
-            <a href="#features">Özellikler</a>
-            <a href="#systems">Hazır Sistemler</a>
-          </nav>
-
-          <a className="nav-cta" href="#builder">
-            Hemen Başla <span>↗</span>
-          </a>
-        </div>
-      </header>
-
-      <main>
-        <section className="hero">
-          <div className="hero-copy">
-            <div className="eyebrow">
-              <span />
-              YAPAY ZEKÂ DESTEKLİ PC TOPLAMA
-            </div>
-
-            <h1>
-              Hayalindeki
-              <br />
-              Sistemi, <em>Yapay Zekâ</em>
-              <br />
-              ile Topla.
-            </h1>
-
-            <p className="hero-description">
-              Bütçeni belirle, kullanım amacını seç. ZETUKAİ senin için en
-              uyumlu ve en iyi performanslı bilgisayar sistemini önerir.
-            </p>
-
-            <div className="hero-buttons">
-              <a className="primary-button" href="#builder">
-                ▦　PC Toplamaya Başla <span>↗</span>
-              </a>
-
-              <a className="secondary-button" href="#systems">
-                ▦　Hazır Sistemleri İncele
-              </a>
-            </div>
-
-            <div className="hero-stats">
-              <div>
-                <span className="stat-symbol">ϟ</span>
-                <b>YZ Destekli</b>
-                <small>Akıllı Öneriler</small>
-              </div>
-
-              <div>
-                <span className="stat-symbol">⬡</span>
-                <b>%100</b>
-                <small>Parça Uyumluluğu*</small>
-              </div>
-
-              <div>
-                <span className="stat-symbol">∞</span>
-                <b>Sınırsız</b>
-                <small>Sistem Kombinasyonu</small>
-              </div>
-            </div>
-          </div>
-
-          <PcTower />
-        </section>
-
-        <Assistant />
-        <ManualBuilder />
-
-        <section className="features-section" id="features">
-          <h2>
-            ZETUKAİ ile <em>Neler Yapabilirsin?</em>
-          </h2>
-
-          <div className="feature-grid">
-            <article className="feature-card">
-              <span className="feature-icon">▦</span>
-
-              <div>
-                <h3>Yapay Zekâ Önerileri</h3>
-                <p>
-                  Bütçene ve kullanımına göre en uygun bileşenleri önerir.
-                </p>
-              </div>
-            </article>
-
-            <article className="feature-card">
-              <span className="feature-icon">▱</span>
-
-              <div>
-                <h3>Parça Uyumluluğu</h3>
-                <p>
-                  Tüm bileşenlerin birbiriyle uyumlu olmasına yardımcı olur.
-                </p>
-              </div>
-            </article>
-
-            <article className="feature-card">
-              <span className="feature-icon">▥</span>
-
-              <div>
-                <h3>Fiyat Karşılaştırması</h3>
-                <p>
-                  Güncel fiyatlarla performans/fiyat oranını değerlendir.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section className="systems-section" id="systems">
-          <div className="systems-heading">
-            <h2>Hazır Sistemler</h2>
-            <p>
-              Farklı ihtiyaçlara göre hazırlanmış, optimize edilmiş sistemler.
-            </p>
-          </div>
-
-          <div className="systems-grid">
-            {readySystems.map((system) => (
-              <a
-                className={`system-card ${system.accent}`}
-                href="#builder"
-                key={system.title}
-              >
-                <div className="system-art">{system.image}</div>
-
-                <div>
-                  <h3>{system.title}</h3>
-                  <p>{system.description}</p>
-                </div>
-
-                <span className="system-arrow">→</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      </main>
-
-      <footer className="footer">
-        <Brand />
-
-        <p>Hayalindeki Sistemi, Yapay Zekâ ile Topla.</p>
-
-        <span>© 2026 ZETUKAİ</span>
-      </footer>
-    </div>
-  );
+export default function App(){
+ const [page,setPage]=useState("home");
+ const go=(p)=>{setPage(p);window.scrollTo({top:0,behavior:"smooth"});};
+ const choices=[{id:"ai",icon:"✦",tag:"AKILLI ÖNERİ",title:"Yapay Zekâ ile PC Topla",text:"Bütçeni ve kullanım amacını belirt; örnek bir sistem önerisi al."},{id:"manual",icon:"▦",tag:"TAM KONTROL",title:"Kendim PC Toplayacağım",text:"Bileşenleri tek tek seç, yaklaşık toplam fiyatı ve temel uyumluluğu izle."},{id:"ready",icon:"▣",tag:"SİSTEMLER",title:"Hazır Sistemleri Keşfet",text:"Oyun ve içerik üretimi gibi kullanım senaryolarına göre sistem türlerini incele."}];
+ return <div className="site-shell" id="top">
+ <header className="topbar"><div className="nav-inner"><button className="brand brand-button" onClick={()=>go("home")}><span className="brand-mark">Z</span><span>ZETUKAİ</span></button><div className="nav-divider"/><nav><button onClick={()=>go("home")}>Ana Sayfa</button><button onClick={()=>go("guide")}>Nasıl Çalışır?</button><button onClick={()=>go("ready")}>Hazır Sistemler</button></nav><button className="nav-cta" onClick={()=>go("ai")}>Hemen Başla ↗</button></div></header>
+ <main>
+ {page==="home"&&<><section className="welcome-hero"><div className="welcome-copy"><div className="eyebrow"><span/> PC TOPLAMA VE SİSTEM REHBERİ</div><h1>Bilgisayarını<br/><em>bilinçli şekilde</em> oluştur.</h1><p className="hero-description">ZETUKAİ; bilgisayar parçalarını tanımana, ihtiyaçlarına göre sistem planlamana ve PC toplama sürecini daha anlaşılır hale getirmene yardımcı olan bir platformdur.</p><div className="welcome-actions"><button className="primary-button" onClick={()=>go("guide")}>ZETUKAİ'yi Tanı ↗</button><button className="secondary-button" onClick={()=>go("ai")}>Başlamaya Hazırım</button></div><div className="welcome-note">✦ Yeni başlayanlar için sade rehber · Sistem planlama araçları</div></div><PcTower/></section>
+ <section className="intro-section"><div className="intro-title"><span className="manual-kicker">NEREDEN BAŞLAMAK İSTERSİN?</span><h2>İhtiyacına uygun yolu seç.</h2><p>Her araç ayrı bir alanda açılır. Dilediğin zaman ana sayfaya dönebilirsin.</p></div><div className="choice-grid">{choices.map(x=><button className="choice-card" key={x.id} onClick={()=>go(x.id)}><span className="choice-tag">{x.tag}</span><span className="choice-icon">{x.icon}</span><h3>{x.title}</h3><p>{x.text}</p><span className="choice-link">Bölüme Git ↗</span></button>)}</div></section>
+ <section className="home-info"><div><span className="info-icon">ⓘ</span><div><h3>ZETUKAİ ne yapar?</h3><p>Örnek sistem önerileri sunar, bileşen seçimine yardımcı olur ve temel uyumluluk kontrolleri yapar.</p></div></div><div><span className="info-icon">⚠</span><div><h3>Bilmen gerekenler</h3><p>Gösterilen fiyatlar temsili değerlerdir, canlı mağaza fiyatı değildir. Temel kontroller tam teknik doğrulama yerine geçmez.</p></div></div><button className="text-link" onClick={()=>go("guide")}>Kullanım rehberini oku →</button></section></>}
+ {page==="ai"&&<section className="subpage"><div className="subpage-top"><button className="back-button" onClick={()=>go("home")}>← Ana Sayfaya Dön</button><span className="manual-kicker">AKILLI SİSTEM PLANLAMA</span><h1>Yapay Zekâ ile <em>PC Topla</em></h1><p>Bütçeni ve kullanım amacını seç. Bu sürüm örnek bileşen sınıflarına dayalı öneri üretir.</p></div><Assistant/></section>}
+ {page==="manual"&&<section className="subpage"><div className="subpage-top"><button className="back-button" onClick={()=>go("home")}>← Ana Sayfaya Dön</button><span className="manual-kicker">BİLEŞENLERİ SEN SEÇ</span><h1>Manuel <em>PC Toplama</em></h1><p>Parçaları tek tek seçerek yaklaşık maliyeti hesapla.</p></div><ManualBuilder/></section>}
+ {page==="ready"&&<section className="subpage"><div className="subpage-top"><button className="back-button" onClick={()=>go("home")}>← Ana Sayfaya Dön</button><span className="manual-kicker">SENARYOLARA GÖRE</span><h1>Hazır Sistemleri <em>Keşfet</em></h1><p>Şimdilik örnek kategoriler; gerçek ürün ve mağaza bağlantıları sonraki aşamada eklenecek.</p></div><div className="ready-grid">{readySystems.map((s,k)=><article className="ready-card" key={s.title}><div className="ready-art">{s.image}</div><span className="choice-tag">{k===0?"OYUN":"ÜRETİM"}</span><h2>{s.title}</h2><p>{s.description}</p><button className="secondary-button" onClick={()=>go("ai")}>Bu amaçla sistem planla ↗</button></article>)}</div></section>}
+ {page==="guide"&&<section className="subpage guide-page"><div className="subpage-top"><button className="back-button" onClick={()=>go("home")}>← Ana Sayfaya Dön</button><span className="manual-kicker">ZETUKAİ'YE HOŞ GELDİN</span><h1>Nasıl <em>Çalışır?</em></h1><p>PC toplama sürecini adım adım anlaşılır hale getirmek için tasarlandı.</p></div><div className="guide-grid">{[["01","İhtiyacını belirle","Oyun, yayın, video düzenleme veya yazılım kullanım amacını ve bütçeni düşün."],["02","Bir yol seç","YZ destekli örnek öneri alabilir veya parçaları manuel seçebilirsin."],["03","Parçaları incele","İşlemci, ekran kartı, anakart, RAM ve diğer bileşenlerin görevlerini öğren."],["04","Sonuçları doğrula","Satın almadan önce fiyatları ve teknik uyumluluğu üretici ve mağaza kaynaklarından kontrol et."]].map(x=><article key={x[0]}><span>{x[0]}</span><h2>{x[1]}</h2><p>{x[2]}</p></article>)}</div><div className="guide-disclaimer"><b>Şeffaflık notu</b><p>ZETUKAİ şu an prototiptir. Fiyatlar temsili olabilir; öneriler ve uyumluluk kontrolleri satın alma garantisi ya da profesyonel doğrulama değildir. Canlı mağaza fiyatları daha sonra entegre edilebilir.</p></div><button className="primary-button guide-start" onClick={()=>go("ai")}>Sistem planlamaya başla ↗</button></section>}
+ </main><footer className="footer"><button className="brand brand-button" onClick={()=>go("home")}><span className="brand-mark">Z</span><span>ZETUKAİ</span></button><p>Bilgisayarını bilinçli şekilde oluştur.</p><span>© 2026 ZETUKAİ · Prototip</span></footer></div>;
 }
